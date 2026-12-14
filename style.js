@@ -42,46 +42,16 @@ if (music && musicButton) {
 }
 
 const artworks = [
-    {
-        src: "./Art/Digital/1.jpg",
-        category: "DIGITAL ART"
-    },
-    {
-        src: "./Art/Digital/2.png",
-        category: "DIGITAL ART"
-    },
-    {
-        src: "./Art/Digital/3.png",
-        category: "DIGITAL ART"
-    },
-    {
-        src: "./Art/Digital/4.png",
-        category: "DIGITAL ART"
-    },
-    {
-        src: "./Art/Digital/5.png",
-        category: "DIGITAL ART"
-    },
-    {
-        src: "./Art/Traditional/One.jpg",
-        category: "TRADITIONAL ART"
-    },
-    {
-        src: "./Art/Traditional/Two.jpg",
-        category: "TRADITIONAL ART"
-    },
-    {
-        src: "./Art/Traditional/Three.jpg",
-        category: "TRADITIONAL ART"
-    },
-    {
-        src: "./Art/Traditional/Four.jpg",
-        category: "TRADITIONAL ART"
-    },
-    {
-        src: "./Art/Traditional/Five.jpg",
-        category: "TRADITIONAL ART"
-    }
+    { src: "./Art/Digital/1.jpg", category: "DIGITAL ART" },
+    { src: "./Art/Digital/2.png", category: "DIGITAL ART" },
+    { src: "./Art/Digital/3.png", category: "DIGITAL ART" },
+    { src: "./Art/Digital/4.png", category: "DIGITAL ART" },
+    { src: "./Art/Digital/5.png", category: "DIGITAL ART" },
+    { src: "./Art/Traditional/One.jpg", category: "TRADITIONAL ART" },
+    { src: "./Art/Traditional/Two.jpg", category: "TRADITIONAL ART" },
+    { src: "./Art/Traditional/Three.jpg", category: "TRADITIONAL ART" },
+    { src: "./Art/Traditional/Four.jpg", category: "TRADITIONAL ART" },
+    { src: "./Art/Traditional/Five.jpg", category: "TRADITIONAL ART" }
 ];
 
 let currentArtwork = 0;
@@ -108,13 +78,10 @@ function showArtwork(index) {
     newImage.onload = () => {
         artImage.src = artwork.src;
         artCategory.textContent = artwork.category;
-
         artCurrent.textContent = String(currentArtwork + 1).padStart(2, "0");
         artTotal.textContent = String(artworks.length).padStart(2, "0");
-
         artProgress.style.width =
             ((currentArtwork + 1) / artworks.length * 100) + "%";
-
         artImage.style.opacity = "1";
     };
 
@@ -153,3 +120,35 @@ if (nextButton) {
 
 showArtwork(0);
 startSlideshow();
+
+/* 3D MODEL IMAGE ZOOM */
+
+const imageZoom = document.getElementById("image-zoom");
+const zoomedImage = document.getElementById("zoomed-image");
+
+document.querySelectorAll(".model-images img").forEach(img => {
+    img.addEventListener("click", () => {
+        zoomedImage.src = img.src;
+        zoomedImage.alt = img.alt;
+
+        imageZoom.classList.add("active");
+        document.body.classList.add("zoom-open");
+    });
+});
+
+function closeImageZoom() {
+    imageZoom.classList.remove("active");
+    document.body.classList.remove("zoom-open");
+
+    setTimeout(() => {
+        zoomedImage.src = "";
+    }, 300);
+}
+
+imageZoom.addEventListener("click", closeImageZoom);
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && imageZoom.classList.contains("active")) {
+        closeImageZoom();
+    }
+});

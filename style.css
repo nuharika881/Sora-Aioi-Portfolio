@@ -112,10 +112,6 @@ section {
     font-size: 14px;
 }
 
-#about {
-    gap: 0;
-}
-
 .about-container {
     width: 80%;
     max-width: 650px;
@@ -277,6 +273,154 @@ section {
     transition: width 0.4s ease;
 }
 
+#games {
+    min-height: 100vh;
+    padding: 80px 20px;
+}
+
+.games-container {
+    width: 90%;
+    max-width: 1000px;
+    padding: 35px;
+    background: rgba(20, 15, 35, 0.75);
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.games-container h2 {
+    font-size: 30px;
+}
+
+.game-video {
+    width: 100%;
+    max-width: 750px;
+}
+
+.game-video h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #e5baff;
+}
+
+.game-video video {
+    width: 100%;
+    border: 2px solid white;
+    border-radius: 12px;
+    background: black;
+}
+
+.game-description {
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+#3d-modeling {
+    min-height: 100vh;
+    padding: 80px 20px;
+}
+
+.model-container {
+    width: 90%;
+    max-width: 1000px;
+    padding: 35px;
+    background: rgba(20, 15, 35, 0.75);
+    border-radius: 15px;
+}
+
+.model-container h2 {
+    font-size: 30px;
+    margin-bottom: 40px;
+}
+
+.model-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    max-width: 750px;
+    margin: auto;
+}
+
+.model-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+.model-images {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.model-images img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
+}
+
+.model-images img:hover {
+    transform: scale(1.05);
+}
+
+.model-card h3 {
+    font-size: 18px;
+    color: #e5baff;
+    margin-top: 5px;
+}
+
+#image-zoom {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.92);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 5000;
+    cursor: zoom-out;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    padding: 30px;
+}
+
+#image-zoom.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+#zoomed-image {
+    max-width: 95vw;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    cursor: zoom-out;
+    transform: scale(0.7);
+    transition: transform 0.3s ease;
+}
+
+#image-zoom.active #zoomed-image {
+    transform: scale(1);
+}
+
+body.zoom-open {
+    overflow: hidden;
+}
+
 #contact {
     gap: 0;
 }
@@ -333,48 +477,16 @@ section {
     text-align: center;
 }
 
-#games {
-    min-height: 100vh;
-    padding: 80px 20px;
-}
-
-.games-container {
-    width: 90%;
-    max-width: 1000px;
-    padding: 35px;
-    background: rgba(20, 15, 35, 0.75);
-    border-radius: 15px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 30px;
-}
-
-.games-container h2 {
-    font-size: 30px;
-}
-
-.game-video {
-    width: 100%;
-    max-width: 750px;
-}
-
-.game-video h3 {
-    font-size: 18px;
-    margin-bottom: 15px;
-    color: #e5baff;
-}
-
-.game-video video {
-    width: 100%;
-    border: 2px solid white;
-    border-radius: 12px;
-    background: black;
-}
-
 @media (max-width: 600px) {
+    header {
+        height: auto;
+        min-height: 50px;
+        padding: 12px 5px;
+    }
+
     nav {
         gap: 10px;
+        flex-wrap: wrap;
     }
 
     nav a {
@@ -420,6 +532,42 @@ section {
 
     .art-controls {
         width: 75%;
+    }
+
+    .games-container {
+        width: 100%;
+        padding: 25px 15px;
+    }
+
+    .games-container h2 {
+        font-size: 23px;
+    }
+
+    .model-container {
+        width: 100%;
+        padding: 25px 15px;
+    }
+
+    .model-container h2 {
+        font-size: 22px;
+    }
+
+    .model-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .model-images {
+        height: 280px;
+    }
+
+    #image-zoom {
+        padding: 15px;
+    }
+
+    #zoomed-image {
+        max-width: 98vw;
+        max-height: 85vh;
     }
 
     .contact-panel {
