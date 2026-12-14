@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dark Content of Sora</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <video autoplay muted loop playsinline id="background-video">
+        <source src="assets/Background.mp4" type="video/mp4">
+    </video>
+
+    <audio id="background-audio" loop preload="auto">
+        <source src="assets/BGM.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="music-toggle" title="Unmute">
+        UNMUTE
+    </button>
+
+    <header>
+        <nav>
+            <a href="#home">HOME</a>
+            <a href="#about">ABOUT ME</a>
+            <a href="#art">ART PORTFOLIO</a>
+            <a href="#games">GAMES</a>
+            <a href="#contact">CONTACT</a>
+        </nav>
+    </header>
+
+    <section id="home">
+        <div class="home-container">
+            <img src="assets/Profile.png" class="profile" alt="Profile">
+
+            <h1>BAUTISTA, JEFFERSON</h1>
+            <p>SORA</p>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="about-container">
+            <h2>ABOUT ME</h2>
+            <p>HELLO</p>
+            <p>FOR THOSE WHO DON'T KNOW ME</p>
+            <p>I LOVE GAMING SPECIALLY GACHA GAME</p>
+            <p>I'M SOMEONE WHO HAS A PASSION ON ART, GAMES, AND 3D MODELING</p>
+            <p>SO IF YOU NEED SOMETHING FOR ME</p>
+            <p>YOU CAN CONTACT ME BELOW OR CLICK ON THE NAVIGATION</p>
+        </div>
+    </section>
+
+    
+    <section id="art">
+        <div class="art-container">
+
+            <h2>ART PORTFOLIO</h2>
+
+            <div class="art-slider">
+
+                <button type="button" class="art-arrow prev" id="art-prev">&#10094;</button>
+
+                <div class="art-image-container">
+                    <img id="art-image" src="./Art/Digital/1.jpg" alt="Artwork">
+                    <p id="art-category">DIGITAL ART</p>
+                </div>
+
+                <button type="button" class="art-arrow next" id="art-next">&#10095;</button>
+
+            </div>
+
+            <div class="art-controls">
+                <span id="art-current">01</span>
+
+                <div class="art-progress">
+                    <div id="art-progress-fill"></div>
+                </div>
+
+                <span id="art-total">10</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section id="games">
+        <h2>GAME PORTFOLIO</h2>
+    </section>
+
+    <section id="contact">
+        <div class="contact-panel">
+
+            <h2>CONTACT ME</h2>
+
+            <div class="contact-container">
+
+                <a href="https://www.facebook.com/mirisaki.aru" target="_blank" rel="noopener noreferrer" class="contact-item">
+                    <img src="assets/Original.png" alt="Facebook Original">
+                    <p>更咲 そら (FB ACCOUNT)</p>
+                </a>
+
+                <a href="https://www.facebook.com/bautista.jefferson.401720" target="_blank" rel="noopener noreferrer" class="contact-item">
+                    <img src="assets/School.jpg" alt="Facebook School">
+                    <p>BAUTISTA, JEFFERSON (FB ACCOUNT)</p>
+                </a>
+
+                <a href="https://www.youtube.com/@soraioi3" target="_blank" rel="noopener noreferrer" class="contact-item">
+                    <img src="assets/Youtube.jpg" alt="YouTube">
+                    <p>SORAIOI3 (YOUTUBE)</p>
+                </a>
+
+                <a href="https://soraioi3.itch.io/" target="_blank" rel="noopener noreferrer" class="contact-item">
+                    <img src="assets/Itch.jpg" alt="Itch.io">
+                    <p>SORAIOI3 (ITCH.IO)</p>
+                </a>
+
+                <div class="contact-item">
+                    <img src="assets/Discord.png" alt="Discord">
+                    <p>s177013 (DISCORD)</p>
+                </div>
+
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=nuharika881@gmail.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-item">
+
+                    <img src="assets/GMAIL.jpg" alt="Gmail">
+                    <p>BAUTISTA, JEFFERSON (GMAIL)</p>
+
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <script src="style.js"></script>
+
+</body>
+</html>
