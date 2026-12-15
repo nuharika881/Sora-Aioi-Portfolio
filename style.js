@@ -55,7 +55,6 @@ const artworks = [
 ];
 
 let currentArtwork = 0;
-let slideshowTimer;
 
 const artImage = document.getElementById("art-image");
 const artCategory = document.getElementById("art-category");
@@ -93,35 +92,22 @@ function showArtwork(index) {
     newImage.src = artwork.src;
 }
 
-function startSlideshow() {
-    clearInterval(slideshowTimer);
-
-    slideshowTimer = setInterval(() => {
-        showArtwork(currentArtwork + 1);
-    }, 2000);
-}
-
 const previousButton = document.getElementById("art-prev");
 const nextButton = document.getElementById("art-next");
 
 if (previousButton) {
     previousButton.addEventListener("click", () => {
         showArtwork(currentArtwork - 1);
-        startSlideshow();
     });
 }
 
 if (nextButton) {
     nextButton.addEventListener("click", () => {
         showArtwork(currentArtwork + 1);
-        startSlideshow();
     });
 }
 
 showArtwork(0);
-startSlideshow();
-
-/* 3D MODEL IMAGE ZOOM */
 
 const imageZoom = document.getElementById("image-zoom");
 const zoomedImage = document.getElementById("zoomed-image");
